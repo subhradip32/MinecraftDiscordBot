@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/sh
+set -eu
+APP_DIR="$HOME/minecraft-discord/app"
+ENV_FILE="$HOME/minecraft-discord/config/bot.env"
+cd "$APP_DIR"
+export BOT_ENV_FILE="$ENV_FILE"
+exec "$APP_DIR/.venv/bin/python" "$APP_DIR/bot.py"

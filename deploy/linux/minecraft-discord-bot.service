@@ -1,0 +1,20 @@
+[Unit]
+Description=Discord Minecraft Server Manager
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mcbot
+WorkingDirectory=/opt/minecraft-discord/app
+EnvironmentFile=/opt/minecraft-discord/config/bot.env
+ExecStart=/opt/minecraft-discord/app/.venv/bin/python /opt/minecraft-discord/app/bot.py
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/minecraft-discord
+
+[Install]
+WantedBy=multi-user.target
